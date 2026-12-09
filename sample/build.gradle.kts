@@ -74,6 +74,7 @@ android.apply {
 kotlin.apply {
     compilerOptions.apply {
         jvmTarget.set(JvmTarget.JVM_11)
+        freeCompilerArgs.add("-Xfull-value-classes")
     }
 }
 

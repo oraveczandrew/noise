@@ -16,8 +16,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import java.util.ArrayDeque
-import kotlin.math.pow
-import kotlin.math.sqrt
+import kotlin.math.hypot
 import kotlin.system.measureTimeMillis
 
 private const val TAG: String = "FFTSpectogramView"
@@ -45,7 +44,7 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
     private val drawTimes = ArrayDeque<Long>()
     private var msg: Pair<Long, String>? = null
 
-    private data class LastAverage(
+    private value class LastAverage(
         @JvmField
         val now: Long,
         @JvmField
@@ -178,7 +177,6 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
             val resolution = resolution
             val bands = FloatArray(resolution)
             var accum: Float
-            var avg = 0f
 
             val jUntil = fft.size / resolution
             for (i in 0 until resolution) {
@@ -187,19 +185,12 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
                 var j = 0
                 while (j < jUntil) {
                     val index = i * j
-                    accum += (sqrt(fft[index].toDouble().pow(2.0) + fft[index + 1].toDouble().pow(2.0))).toFloat() //magnitudes
+                    accum += hypot(fft[index], fft[index + 1]) //magnitudes
                     j += 2
                 }
 
                 accum /= resolution
                 bands[i] = accum
-                avg += accum
-            }
-
-            avg /= resolution
-
-            for (i in 0 until resolution) {
-                if (bands[i] < avg / 2) bands[i] * 1000f
             }
 
             bands
