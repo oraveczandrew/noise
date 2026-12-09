@@ -1,7 +1,3 @@
-plugins {
-     id("io.github.ben-manes.versions")
-}
-
 buildscript {
     repositories {
         google()
@@ -9,7 +5,7 @@ buildscript {
     }
 
     dependencies {
-        classpath("com.android.tools.build:gradle:9.5.1")
+        classpath("com.android.tools.build:gradle:9.5.3")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.10")
     }
 }
