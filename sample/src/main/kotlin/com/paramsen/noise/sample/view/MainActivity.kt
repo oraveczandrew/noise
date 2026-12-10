@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.view.menu.ActionMenuItemView
@@ -46,12 +47,12 @@ class MainActivity : AppCompatActivity() {
     @Suppress("PropertyName", "UNNECESSARY_NOT_NULL_ASSERTION")
     val TAG: String = javaClass.simpleName!!
 
-    val p0 = Profiler("p0")
-    val p1 = Profiler("p1")
-    val p2 = Profiler("p2")
-    val p3 = Profiler("p3")
+    val p0: Profiler = Profiler("p0")
+    val p1: Profiler = Profiler("p1")
+    val p2: Profiler = Profiler("p2")
+    val p3: Profiler = Profiler("p3")
 
-    private val audioRequestLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+    private val audioRequestLauncher: ActivityResultLauncher<String> = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         if (it) {
             start()
         }

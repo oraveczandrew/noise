@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 class TipView(context: Context, attrs: AttributeSet?) : LinearLayout(context, attrs) {
 
-    private val showed = AtomicBoolean(false)
+    private val showed: AtomicBoolean = AtomicBoolean(false)
 
     init {
         layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)

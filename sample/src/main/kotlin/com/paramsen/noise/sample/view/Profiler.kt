@@ -9,10 +9,10 @@ class Profiler(val tag: String) {
     @Suppress("PropertyName", "UNNECESSARY_NOT_NULL_ASSERTION")
     val TAG: String = javaClass.simpleName!!
 
-    private var count = 0L
-    private var time = 0L
+    private var count: Long = 0L
+    private var time: Long = 0L
 
-    private val hashes = SparseIntArray()
+    private val hashes: SparseIntArray = SparseIntArray()
 
     fun next() {
         if (time == 0L) time = System.currentTimeMillis()

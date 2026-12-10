@@ -13,11 +13,11 @@ import kotlin.math.pow
  * @author Pär Amsen 06/2017
  */
 class FFTBandView(context: Context, attrs: AttributeSet?) : SimpleSurface(context, attrs), FFTView {
-    private val size = 4096
-    private val bands = 64
-    private val bandSize = size / bands
-    private val maxConst = 1750000000 //reference max value for accum magnitude
-    private var average = .0f
+    private val size: Int = 4096
+    private val bands: Int = 64
+    private val bandSize: Int = size / bands
+    private val maxConst: Int = 1750000000 //reference max value for accum magnitude
+    private var average: Float = .0f
 
     private val fft: FloatArray = FloatArray(4096)
     private val paintBandsFill: Paint = Paint()

@@ -27,27 +27,27 @@ private const val TAG: String = "FFTSpectogramView"
  */
 class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(context, attrs), FFTView {
 
-    private val sec = 10
-    private val hz = 44100 / 4096
-    private val fps = 80
-    private val history = hz * sec
-    private var resolution = 512
-    private val minResolution = 64
-    private val ffts = ArrayDeque<FloatArray>()
+    private val sec: Int = 10
+    private val hz: Int = 44100 / 4096
+    private val fps: Int = 80
+    private val history: Int = hz * sec
+    private var resolution: Int = 512
+    private val minResolution: Int = 64
+    private val ffts: ArrayDeque<FloatArray> = ArrayDeque<FloatArray>()
 
     private val paintSpectogram: Paint = Paint()
     private val paintText: Paint = textPaint()
     private val paintMsg: Paint = errTextPaint()
-    private val bg = Color.rgb(20, 20, 25)
+    private val bg: Int = Color.rgb(20, 20, 25)
 
-    private val hotThresholds = SparseIntArray().apply {
+    private val hotThresholds: SparseIntArray = SparseIntArray().apply {
         put(512, 15000)
         put(256, 15000)
         put(128, 30000)
         put(64, 45000)
     }
 
-    private val drawTimes = ArrayDeque<Long>()
+    private val drawTimes: ArrayDeque<Long> = ArrayDeque<Long>()
 
     private value class TimedMessage(
         @JvmField
@@ -87,8 +87,8 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
             }
         }
 
-    private val textX = 16f.px
-    private val textY = 24f.px
+    private val textX: Float = 16f.px
+    private val textY: Float = 24f.px
 
     init {
         paintSpectogram.color = 0xFFFF2C00.toInt()

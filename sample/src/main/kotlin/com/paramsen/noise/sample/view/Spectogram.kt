@@ -13,13 +13,13 @@ object Spectogram {
 
     private const val TAG: String = "Spectogram"
 
-    private val a = intArrayOf(20, 20, 25)
-    private val b = intArrayOf(28, 135, 255)
-    private val c = intArrayOf(255, 60, 60)
-    private val d = intArrayOf(249, 255, 25)
-    private val e = intArrayOf(255, 255, 255)
+    private val a: IntArray = intArrayOf(20, 20, 25)
+    private val b: IntArray = intArrayOf(28, 135, 255)
+    private val c: IntArray = intArrayOf(255, 60, 60)
+    private val d: IntArray = intArrayOf(249, 255, 25)
+    private val e: IntArray = intArrayOf(255, 255, 255)
 
-    private const val RANGE = 256
+    private const val RANGE: Int = 256
     private val spectogram: IntArray = generate()
 
     private value class ColorBlend(

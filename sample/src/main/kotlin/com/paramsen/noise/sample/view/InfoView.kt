@@ -17,7 +17,7 @@ import kotlin.math.hypot
 
 class InfoView : ConstraintLayout {
     @JvmField
-    var showed = false
+    var showed: Boolean = false
 
     constructor(context: Context) : this(context, null)
 

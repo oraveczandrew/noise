@@ -14,10 +14,10 @@ import kotlin.math.min
  */
 class AudioView(context: Context, attrs: AttributeSet?) : SimpleSurface(context, attrs) {
 
-    private val sec = 10
-    private val hz = 44100
-    private val merge = 512
-    private val history = hz * sec / merge
+    private val sec: Int = 10
+    private val hz: Int = 44100
+    private val merge: Int = 512
+    private val history: Int = hz * sec / merge
     private val audio: MutableFloatList = MutableFloatList()
 
     private val paintAudio: Paint = Paint().apply {
@@ -29,10 +29,10 @@ class AudioView(context: Context, attrs: AttributeSet?) : SimpleSurface(context,
     private val paintText: Paint = textPaint()
     private val path: Path = Path()
 
-    private val bg = 0xFF39424F.toInt()
+    private val bg: Int = 0xFF39424F.toInt()
 
-    private val textX = 16f.px
-    private val textY = 24f.px
+    private val textX: Float = 16f.px
+    private val textY: Float = 24f.px
 
     fun drawAudio(canvas: Canvas): Canvas {
         val width = width

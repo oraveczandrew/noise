@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 abstract class SimpleSurface(context: Context, attrs: AttributeSet?) : SurfaceView(context, attrs) {
 
     @PublishedApi
-    internal val active = AtomicBoolean(false)
+    internal val active: AtomicBoolean = AtomicBoolean(false)
 
     init {
         holder.addCallback(object : SurfaceHolder.Callback {
