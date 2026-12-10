@@ -7,13 +7,13 @@ import java.io.Closeable
  *
  * @author Pär Amsen 11/2019
  */
-class Noise private constructor(
+public class Noise private constructor(
     private var configPointer: Long,
     private val isReal: Boolean
 ) : Closeable {
 
     /** @return dst for convenience */
-    fun fft(src: FloatArray, dst: FloatArray): FloatArray {
+    public fun fft(src: FloatArray, dst: FloatArray): FloatArray {
         check(configPointer != 0L) { "Noise instance is closed" }
         if (isReal) {
             require(dst.size == src.size + 2) { "Cannot compute FFT, dst length must equal src length + 2" }
@@ -39,7 +39,7 @@ class Noise private constructor(
 
     companion {
         /** @param inputLength fixed input length to compute FFT for */
-        fun real(inputLength: Int): Noise {
+        public fun real(inputLength: Int): Noise {
             require(inputLength % 2 == 0) { "inputLength must be even" }
             val pointer = NoiseNativeBridge.realConfig(inputLength)
             if (pointer == 0L) throw RuntimeException("Could not initialize native FFT config")
@@ -47,7 +47,7 @@ class Noise private constructor(
         }
 
         /** @param inputLength fixed input length to compute FFT for */
-        fun imaginary(inputLength: Int): Noise {
+        public fun imaginary(inputLength: Int): Noise {
             require(inputLength % 2 == 0) { "inputLength must be even (real/imaginary pairs)" }
             val pointer = NoiseNativeBridge.imaginaryConfig(inputLength)
             if (pointer == 0L) throw RuntimeException("Could not initialize native FFT config")
