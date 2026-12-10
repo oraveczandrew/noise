@@ -37,11 +37,6 @@ import kotlinx.coroutines.plus
 
 class MainActivity : AppCompatActivity() {
 
-    val p0: Profiler = Profiler("p0")
-    val p1: Profiler = Profiler("p1")
-    val p2: Profiler = Profiler("p2")
-    val p3: Profiler = Profiler("p3")
-
     private val audioRequestLauncher: ActivityResultLauncher<String> = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         if (it) {
             start()
@@ -99,17 +94,11 @@ class MainActivity : AppCompatActivity() {
                 //AudioView
                 src
                     .onEach {
-                        p0.next()
-                    }
-                    .onEach {
                         audioView.onWindow(it)
                     }.launchIn(this)
 
                 //FFTView
                 val fftFlow = src
-                    .onEach {
-                        p1.next()
-                    }
                     .map {
                         for (i in it.indices) {
                             it[i] *= 2.0f
@@ -117,9 +106,6 @@ class MainActivity : AppCompatActivity() {
                         return@map it
                     }
                     .map { traceSection("Noise.fft") { noise.fft(it, FloatArray(4096 + 2)) } }
-                    .onEach {
-                        p3.next()
-                    }
                     .shareIn(this@launch, started = SharingStarted.WhileSubscribed(), replay = 0)
 
                 fftFlow.onEach { fft ->

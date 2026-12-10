@@ -1,7 +1,6 @@
 package com.paramsen.noise.sample.view
 
 import android.graphics.Color
-import android.util.Log
 import kotlin.math.max
 import kotlin.math.min
 
@@ -10,8 +9,6 @@ import kotlin.math.min
  */
 
 object Spectogram {
-
-    private const val TAG: String = "Spectogram"
 
     private val a: IntArray = intArrayOf(20, 20, 25)
     private val b: IntArray = intArrayOf(28, 135, 255)
@@ -47,8 +44,6 @@ object Spectogram {
     }
 
     private fun generate(): IntArray {
-        Log.d(TAG, "generate spectogram colors")
-
         val spectogram = IntArray(RANGE)
 
         for (i in 0 until RANGE) {
