@@ -22,6 +22,20 @@ object Spectogram {
     private const val RANGE = 256
     private val spectogram: IntArray = generate()
 
+    private value class ColorBlend(
+        @JvmField
+        val from: IntArray,
+        @JvmField
+        val to: IntArray,
+    ) {
+        override fun equals(other: Any?): Boolean {
+            if (other !is ColorBlend) return false
+            return from.contentEquals(other.from) && to.contentEquals(other.to)
+        }
+
+        override fun hashCode(): Int = 31 * from.contentHashCode() + to.contentHashCode()
+    }
+
     fun color(f: Double): Int {
         val n = ((RANGE - 1) * f).toInt()
         return spectogram[clamp(n, 0, RANGE - 1)]
@@ -37,15 +51,15 @@ object Spectogram {
             val f1 = f * 4.0 % 1.0
 
             val blend = when ((f * 100).toInt()) {
-                in 0..24 -> Pair(a, b)
-                in 25..49 -> Pair(b, c)
-                in 50..74 -> Pair(c, d)
-                else -> Pair(d, e)
+                in 0..24 -> ColorBlend(a, b)
+                in 25..49 -> ColorBlend(b, c)
+                in 50..74 -> ColorBlend(c, d)
+                else -> ColorBlend(d, e)
             }
 
-            spectogram[i] = rgb(blend.first
+            spectogram[i] = rgb(blend.from
                     .map { it * (1.0 - f1) }
-                    .zip(blend.second.map { it * f1 })
+                    .zip(blend.to.map { it * f1 })
                     .map { (it.first + it.second).toInt() })
         }
 

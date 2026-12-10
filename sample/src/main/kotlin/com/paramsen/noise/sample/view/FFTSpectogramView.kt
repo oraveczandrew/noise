@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.util.AttributeSet
 import android.util.Log
+import android.util.SparseIntArray
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CoroutineScope
@@ -39,10 +40,23 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
     private val paintMsg: Paint = errTextPaint()
     private val bg = Color.rgb(20, 20, 25)
 
-    private val hotThresholds = hashMapOf(512 to 15000, 256 to 15000, 128 to 30000, 64 to 45000)
+    private val hotThresholds = SparseIntArray().apply {
+        put(512, 15000)
+        put(256, 15000)
+        put(128, 30000)
+        put(64, 45000)
+    }
 
     private val drawTimes = ArrayDeque<Long>()
-    private var msg: Pair<Long, String>? = null
+
+    private value class TimedMessage(
+        @JvmField
+        val expiresAt: Long,
+        @JvmField
+        val text: String,
+    )
+
+    private var msg: TimedMessage? = null
 
     private value class LastAverage(
         @JvmField
@@ -96,8 +110,8 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
     private fun drawMsg(canvas: Canvas) {
         val msg = msg ?: return
 
-        if (msg.first > System.currentTimeMillis()) {
-            canvas.drawText(msg.second, (width - paintMsg.measureText(msg.second)) / 2, height - 16f.px, paintMsg)
+        if (msg.expiresAt > System.currentTimeMillis()) {
+            canvas.drawText(msg.text, (width - paintMsg.measureText(msg.text)) / 2, height - 16f.px, paintMsg)
         }
     }
 
@@ -112,7 +126,7 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
         var y: Float
         var band: FloatArray?
 
-        val hot = hotThresholds[resolution] ?: 0
+        val hot = hotThresholds.get(resolution, 0)
 
         for (i in ffts.indices) {
             synchronized(ffts) {
@@ -152,7 +166,7 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
 
             drawTimes.clear()
             resolution /= 2
-            msg = Pair(System.currentTimeMillis() + 10000, "DOWNSAMPLE DUE TO LOW GPU MEMORY")
+            msg = TimedMessage(System.currentTimeMillis() + 10000, "DOWNSAMPLE DUE TO LOW GPU MEMORY")
             Log.w(TAG, "Draw hz exceeded 60 (${avgDrawTime()}), downsampled to $resolution")
 
             return canvas
