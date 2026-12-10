@@ -130,7 +130,7 @@ class MainActivity : AppCompatActivity() {
                         }
                         return@map it
                     }
-                    .map { noise.fft(it, FloatArray(4096 + 2)) }
+                    .map { traceSection("Noise.fft") { noise.fft(it, FloatArray(4096 + 2)) } }
                     .onEach {
                         p3.next()
                     }

@@ -85,6 +85,6 @@ class AudioView(context: Context, attrs: AttributeSet?) : SimpleSurface(context,
             }
         }
 
-        drawSurface(::drawAudio)
+        drawSurface("Audio.draw", ::drawAudio)
     }
 }

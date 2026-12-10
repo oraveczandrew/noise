@@ -4,6 +4,7 @@ import android.animation.Animator
 import android.content.res.Resources
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.os.Trace
 import android.view.View
 import android.view.ViewPropertyAnimator
 import android.view.animation.Animation
@@ -11,6 +12,15 @@ import android.view.animation.Animation
 /**
  * @author Pär Amsen 06/2017
  */
+
+inline fun <T> traceSection(name: String, block: () -> T): T {
+    Trace.beginSection(name)
+    return try {
+        block()
+    } finally {
+        Trace.endSection()
+    }
+}
 
 val Float.dp: Float
     get() = (this / Resources.getSystem().displayMetrics.density)

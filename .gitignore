@@ -9,3 +9,4 @@
 /library/src/main/native/kissfft
 /*.apk
 noise/.cxx/
+/tmp/

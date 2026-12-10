@@ -84,7 +84,7 @@ class FFTBandView(context: Context, attrs: AttributeSet?) : SimpleSurface(contex
     override fun onFFT(fft: FloatArray) {
         synchronized(this.fft) {
             arraycopy(fft, 2, this.fft, 0, fft.size - 2)
-            drawSurface(::drawAudio)
+            drawSurface("FFTBand.draw", ::drawAudio)
         }
     }
 }

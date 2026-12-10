@@ -97,7 +97,7 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
 
     private fun drawTitle(canvas: Canvas) = canvas.drawText("FFT SPECTOGRAM", textX, textY, paintText)
 
-    private fun drawIndicator(canvas: Canvas) {
+    private fun drawIndicator(canvas: Canvas) = traceSection("FFTSpectogram.drawIndicator") {
         val height = height
         for (i in 0..height) {
             val f = i / height.toDouble()
@@ -115,7 +115,7 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
         }
     }
 
-    private fun drawSpectogram(canvas: Canvas) {
+    private fun drawSpectogram(canvas: Canvas) = traceSection("FFTSpectogram.drawSpectogram") {
         val width = width
         val height = height
 
@@ -187,29 +187,31 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
     }
 
     override fun onFFT(fft: FloatArray) {
-        val bandsToPush = if (canDrawSpectogram()) {
-            val resolution = resolution
-            val bands = FloatArray(resolution)
-            var accum: Float
+        val bandsToPush = traceSection("FFTSpectogram.onFFT") {
+            if (canDrawSpectogram()) {
+                val resolution = resolution
+                val bands = FloatArray(resolution)
+                var accum: Float
 
-            val jUntil = fft.size / resolution
-            for (i in 0 until resolution) {
-                accum = .0f
+                val jUntil = fft.size / resolution
+                for (i in 0 until resolution) {
+                    accum = .0f
 
-                var j = 0
-                while (j < jUntil) {
-                    val index = i * j
-                    accum += hypot(fft[index], fft[index + 1]) //magnitudes
-                    j += 2
+                    var j = 0
+                    while (j < jUntil) {
+                        val index = i * j
+                        accum += hypot(fft[index], fft[index + 1]) //magnitudes
+                        j += 2
+                    }
+
+                    accum /= resolution
+                    bands[i] = accum
                 }
 
-                accum /= resolution
-                bands[i] = accum
+                bands
+            } else {
+                null
             }
-
-            bands
-        } else {
-            null
         }
 
         drawingScope.launch {
@@ -228,7 +230,7 @@ class FFTSpectogramView(context: Context, attrs: AttributeSet?) : SimpleSurface(
             }
         }
 
-        drawSurface(::drawGraphic)
+        drawSurface("FFTSpectogram.draw", ::drawGraphic)
     }
 
     private fun avgDrawTime(): Long {

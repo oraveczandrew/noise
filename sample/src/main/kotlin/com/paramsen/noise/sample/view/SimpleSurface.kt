@@ -32,10 +32,12 @@ abstract class SimpleSurface(context: Context, attrs: AttributeSet?) : SurfaceVi
         })
     }
 
-    inline fun drawSurface(ifActive: (Canvas) -> Canvas) {
+    inline fun drawSurface(traceName: String, ifActive: (Canvas) -> Canvas) {
         if (active.get()) {
             val holder = holder
-            holder.unlockCanvasAndPost(ifActive(holder.lockCanvas()))
+            traceSection(traceName) {
+                holder.unlockCanvasAndPost(ifActive(holder.lockCanvas()))
+            }
         }
     }
 }
