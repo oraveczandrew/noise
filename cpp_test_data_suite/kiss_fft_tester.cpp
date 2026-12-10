@@ -35,20 +35,21 @@ void real(string inPath, string outPath, int size) {
   printf("real input: (%s)\n", inPath.c_str());
 
   float *input = (float *) malloc(sizeof(float) * size);
-  float *output = (float *) malloc(sizeof(float) * size);
+  float *output = (float *) malloc(sizeof(float) * (size + 2));
 
   readFloats(inPath, input);
 
   kiss_fftr_cfg config = kiss_fftr_alloc(size, 0, 0, 0);
-  kiss_fft_cpx *result = (kiss_fft_cpx *) malloc(sizeof(kiss_fft_cpx) * size);
+  kiss_fft_cpx *result = (kiss_fft_cpx *) malloc(sizeof(kiss_fft_cpx) * (size / 2 + 1));
   kiss_fftr(config, input, result);
 
-  for (int i = 0; i < size / 2; ++i) {
+  // Real FFT has size / 2 + 1 complex bins, including the Nyquist bin.
+  for (int i = 0; i <= size / 2; ++i) {
     output[i * 2] = result[i].r;
     output[i * 2 + 1] = result[i].i;
   }
 
-  writeFloats(outPath, output, size);
+  writeFloats(outPath, output, size + 2);
 
   printf("result saved to: (%s)\n", outPath.c_str());
 }
@@ -84,10 +85,17 @@ void imag(string inPath, string outPath, int size) {
 
 void readFloats(string path, float *into) {
   FILE *file = fopen(path.c_str(), "r");
-  if(file == NULL) printf("Error location file (%s)\n", path.c_str());
+  if(file == NULL) {
+    printf("Error location file (%s)\n", path.c_str());
+    return;
+  }
 
   fseek(file, 4, SEEK_SET);
-  fread(into, sizeof(float), 4096, file);
+  size_t read = fread(into, sizeof(float), 4096, file);
+  if(read != 4096) {
+    printf("Warning: read %zu of 4096 floats from (%s)\n", read, path.c_str());
+  }
+  fclose(file);
 }
 
 

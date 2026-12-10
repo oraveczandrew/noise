@@ -9,6 +9,7 @@ package com.paramsen.noise.tester
 
 import com.paramsen.noise.Noise
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -51,7 +52,7 @@ class NoiseConcurrencyTest {
         executor.shutdown()
         val finished = executor.awaitTermination(10, TimeUnit.SECONDS)
 
-        assertEquals("Should finish all tasks", true, finished)
+        assertTrue("Should finish all tasks", finished)
         assertEquals("Should have no errors during parallel execution", 0, errorCount.get())
     }
 }

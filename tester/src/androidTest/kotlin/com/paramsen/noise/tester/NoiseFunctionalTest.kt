@@ -86,4 +86,53 @@ class NoiseFunctionalTest {
         assertTrue("Peak magnitude should be significant", maxMag > (size / 2.1f))
         noise.close()
     }
+
+    @Test
+    fun testReal_NonPowerOfTwo_DC_Signal() {
+        val size = 1000 // Even but not a power of two
+        val noise = Noise.real(size)
+        val src = FloatArray(size) { 1.0f }
+        val dst = FloatArray(size + 2)
+
+        noise.fft(src, dst)
+
+        assertEquals(size.toFloat(), dst[0], 0.01f)
+        for (i in 1 until dst.size) {
+            assertEquals("Bin $i should be 0", 0f, dst[i], 0.01f)
+        }
+        noise.close()
+    }
+
+    @Test
+    fun testImaginary_ComplexExponential_Peak() {
+        val size = 1024 // Number of floats, i.e. 512 complex samples
+        val samples = size / 2
+        val freq = 17
+        val noise = Noise.imaginary(size)
+        val src = FloatArray(size) { i ->
+            val n = i / 2
+            val angle = 2.0 * PI * freq * n / samples
+            if (i % 2 == 0) cos(angle).toFloat() else kotlin.math.sin(angle).toFloat()
+        }
+        val dst = FloatArray(size)
+
+        noise.fft(src, dst)
+
+        // A complex exponential at bin 'freq' transforms to a single peak there.
+        var maxMag = 0f
+        var maxBin = -1
+        for (k in 0 until samples) {
+            val real = dst[k * 2]
+            val imag = dst[k * 2 + 1]
+            val mag = sqrt(real * real + imag * imag)
+            if (mag > maxMag) {
+                maxMag = mag
+                maxBin = k
+            }
+        }
+
+        assertEquals("Peak should be at bin $freq", freq, maxBin)
+        assertTrue("Peak magnitude should be close to $samples", maxMag > samples * 0.99f)
+        noise.close()
+    }
 }

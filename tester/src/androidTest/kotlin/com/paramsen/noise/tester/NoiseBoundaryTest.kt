@@ -28,27 +28,61 @@ class NoiseBoundaryTest {
     }
 
     @Test
+    fun testReal_ZeroLength_Throws() {
+        assertThrows(RuntimeException::class.java) {
+            Noise.real(0)
+        }
+    }
+
+    @Test
+    fun testImaginary_ZeroLength_Throws() {
+        assertThrows(RuntimeException::class.java) {
+            Noise.imaginary(0)
+        }
+    }
+
+    @Test
+    fun testReal_NegativeLength_Throws() {
+        assertThrows(RuntimeException::class.java) {
+            Noise.real(-2)
+        }
+    }
+
+    @Test
+    fun testImaginary_NegativeLength_Throws() {
+        assertThrows(RuntimeException::class.java) {
+            Noise.imaginary(-2)
+        }
+    }
+
+    @Test
     fun testReal_IncorrectDstSize_Throws() {
         val noise = Noise.real(1024)
-        val src = FloatArray(1024)
-        val dst = FloatArray(1024) // Should be 1026
+        try {
+            val src = FloatArray(1024)
+            val dst = FloatArray(1024) // Should be 1026
 
-        assertThrows(IllegalArgumentException::class.java) {
-            noise.fft(src, dst)
+            assertThrows(IllegalArgumentException::class.java) {
+                noise.fft(src, dst)
+            }
+        } finally {
+            noise.close()
         }
-        noise.close()
     }
 
     @Test
     fun testImaginary_IncorrectDstSize_Throws() {
         val noise = Noise.imaginary(1024)
-        val src = FloatArray(1024)
-        val dst = FloatArray(512) // Should be 1024
+        try {
+            val src = FloatArray(1024)
+            val dst = FloatArray(512) // Should be 1024
 
-        assertThrows(IllegalArgumentException::class.java) {
-            noise.fft(src, dst)
+            assertThrows(IllegalArgumentException::class.java) {
+                noise.fft(src, dst)
+            }
+        } finally {
+            noise.close()
         }
-        noise.close()
     }
 
     @Test

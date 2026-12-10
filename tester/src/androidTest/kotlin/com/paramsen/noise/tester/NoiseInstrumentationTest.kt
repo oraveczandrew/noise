@@ -4,6 +4,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.paramsen.noise.Noise
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.concurrent.TimeUnit
@@ -28,6 +29,7 @@ class NoiseInstrumentationTest {
         }
         noise.close()
 
+        assertTrue("Should have run at least once", runs > 0)
         println("============")
         System.out.printf("=== ROS: %.2fms\n", runs.toFloat() / 1000f)
         println("============")
@@ -49,14 +51,11 @@ class NoiseInstrumentationTest {
         val output = FloatArray(input.size + 2)
         val kissfftPrerecordedFFT = readFloatsFromFile("test/sample_signal_4096_result_real.dat")
 
-        loopFor(
-            time = 100,
-            unit = TimeUnit.MILLISECONDS
-        ) {
-            val fft = noise.fft(input, output)
-            for (i in input.indices) {
-                assertEquals(kissfftPrerecordedFFT[i], fft[i], 0.000001f)
-            }
+        val fft = noise.fft(input, output)
+        // Full spectrum including the Nyquist bin (input.size + 2 values).
+        assertEquals(output.size, kissfftPrerecordedFFT.size)
+        for (i in output.indices) {
+            assertEquals(kissfftPrerecordedFFT[i], fft[i], 0.000001f)
         }
 
         noise.close()
@@ -76,6 +75,7 @@ class NoiseInstrumentationTest {
         }
         noise.close()
 
+        assertTrue("Should have run at least once", runs > 0)
         println("============")
         System.out.printf("=== IOS: %.2fms\n", (runs.toFloat()) / 1000)
         println("============")
@@ -103,14 +103,10 @@ class NoiseInstrumentationTest {
             input[i * 2 + 1] = inputFromFile[i]
         }
 
-        loopFor(
-            time = 100,
-            unit = TimeUnit.MILLISECONDS
-        ) {
-            val fft = noise.fft(input, output)
-            for (i in input.indices) {
-                assertEquals(kissfftPrerecordedFFT[i], fft[i], 0.000001f)
-            }
+        val fft = noise.fft(input, output)
+        assertEquals(output.size, kissfftPrerecordedFFT.size)
+        for (i in output.indices) {
+            assertEquals(kissfftPrerecordedFFT[i], fft[i], 0.000001f)
         }
 
         noise.close()
