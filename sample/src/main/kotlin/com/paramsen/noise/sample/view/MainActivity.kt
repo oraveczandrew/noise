@@ -8,19 +8,12 @@ import android.os.Bundle
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
-import android.view.ViewGroup
-import android.view.animation.AccelerateDecelerateInterpolator
-import android.view.animation.Animation
-import android.view.animation.AnimationUtils
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.view.menu.ActionMenuItemView
-import androidx.appcompat.widget.ActionMenuView
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.descendants
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -43,9 +36,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 
 class MainActivity : AppCompatActivity() {
-
-    @Suppress("PropertyName", "UNNECESSARY_NOT_NULL_ASSERTION")
-    val TAG: String = javaClass.simpleName!!
 
     val p0: Profiler = Profiler("p0")
     val p1: Profiler = Profiler("p1")
@@ -88,10 +78,6 @@ class MainActivity : AppCompatActivity() {
 
         if (requestAudio()) {
             start()
-        }
-
-        root.postOnAnimation {
-            scheduleAbout()
         }
     }
 
@@ -220,32 +206,6 @@ class MainActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         binding.info.onShow()
         return true
-    }
-
-    @SuppressLint("RestrictedApi")
-    private fun scheduleAbout() {
-        val binding = binding
-        val contentView = binding.root.rootView as ViewGroup
-        val actionMenuView = contentView.descendants.firstOrNull { it is ActionMenuView } as? ActionMenuView ?: return
-        val itemView = actionMenuView.getChildAt(0) as? ActionMenuItemView ?: return
-
-        binding.container.postDelayed({
-            if (!binding.info.showed) {
-                try {
-                    val anim = AnimationUtils.loadAnimation(this, R.anim.nudge).apply {
-                        repeatCount = 3
-                        repeatMode = Animation.REVERSE
-                        duration = 200
-                        interpolator = AccelerateDecelerateInterpolator()
-                        onTerminate { scheduleAbout() }
-                    }
-
-                    itemView.startAnimation(anim)
-                } catch (e: Exception) {
-                    Log.e(TAG, "Could not animate nudge", e)
-                }
-            }
-        }, 3000)
     }
 
     private fun browser(url: String) {
