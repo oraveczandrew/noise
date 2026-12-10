@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.library")
+    alias(libs.plugins.android.library)
 }
 
 group = "com.github.paramsen"
@@ -105,7 +105,7 @@ android.apply {
 }
 
 dependencies.apply {
-    androidTestRuntimeOnly("androidx.test:runner:1.7.0")
+    androidTestRuntimeOnly(libs.androidx.test.runner)
 }
 
 kotlin.apply {
