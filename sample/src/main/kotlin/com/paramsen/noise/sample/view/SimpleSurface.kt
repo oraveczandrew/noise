@@ -36,7 +36,7 @@ abstract class SimpleSurface(context: Context, attrs: AttributeSet?) : SurfaceVi
         if (active.get()) {
             val holder = holder
             traceSection(traceName) {
-                holder.unlockCanvasAndPost(ifActive(holder.lockCanvas()))
+                holder.unlockCanvasAndPost(ifActive(holder.lockHardwareCanvas()))
             }
         }
     }
