@@ -37,9 +37,8 @@ class Noise private constructor(
         }
     }
 
-    companion object {
+    companion {
         /** @param inputLength fixed input length to compute FFT for */
-        @JvmStatic
         fun real(inputLength: Int): Noise {
             require(inputLength % 2 == 0) { "inputLength must be even" }
             val pointer = NoiseNativeBridge.realConfig(inputLength)
@@ -48,7 +47,6 @@ class Noise private constructor(
         }
 
         /** @param inputLength fixed input length to compute FFT for */
-        @JvmStatic
         fun imaginary(inputLength: Int): Noise {
             require(inputLength % 2 == 0) { "inputLength must be even (real/imaginary pairs)" }
             val pointer = NoiseNativeBridge.imaginaryConfig(inputLength)

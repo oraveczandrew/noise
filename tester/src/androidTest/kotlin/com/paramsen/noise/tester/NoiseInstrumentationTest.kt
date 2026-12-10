@@ -2,8 +2,7 @@ package com.paramsen.noise.tester
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.paramsen.noise.Noise.Companion.imaginary
-import com.paramsen.noise.Noise.Companion.real
+import com.paramsen.noise.Noise
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -18,7 +17,7 @@ class NoiseInstrumentationTest {
     @Test
     @Throws(Exception::class)
     fun testReal_Profile() {
-        val noise = real(4096)
+        val noise = Noise.real(4096)
         val src = FloatArray(4096)
         val dst = FloatArray(4096 + 2)
         val runs = loopFor(
@@ -45,7 +44,7 @@ class NoiseInstrumentationTest {
     @Test
     @Throws(Exception::class)
     fun testReal_Assert_kissfft_compare_result() {
-        val noise = real(4096)
+        val noise = Noise.real(4096)
         val input = readFloatsFromFile("test/sample_signal_4096.dat")
         val output = FloatArray(input.size + 2)
         val kissfftPrerecordedFFT = readFloatsFromFile("test/sample_signal_4096_result_real.dat")
@@ -66,7 +65,7 @@ class NoiseInstrumentationTest {
     @Test
     @Throws(Exception::class)
     fun testImaginary_Profile() {
-        val noise = imaginary(4096)
+        val noise = Noise.imaginary(4096)
         val src = FloatArray(4096)
         val dst = FloatArray(4096)
         val runs = loopFor(
@@ -93,7 +92,7 @@ class NoiseInstrumentationTest {
     @Test
     @Throws(Exception::class)
     fun testImaginary_Assert_kissfft_compare_result() {
-        val noise = imaginary(4096 * 2)
+        val noise = Noise.imaginary(4096 * 2)
         val inputFromFile = readFloatsFromFile("test/sample_signal_4096.dat")
         val input = FloatArray(4096 * 2)
         val output = FloatArray(4096 * 2)
