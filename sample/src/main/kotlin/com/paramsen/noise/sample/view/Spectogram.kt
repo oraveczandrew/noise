@@ -34,6 +34,11 @@ object Spectogram {
         }
 
         override fun hashCode(): Int = 31 * from.contentHashCode() + to.contentHashCode()
+
+        /** Linearly interpolates between [from] and [to]; `t` of 0 yields [from], 1 yields [to]. */
+        fun lerp(t: Double): IntArray = IntArray(from.size) {
+            (from[it] * (1.0 - t) + to[it] * t).toInt()
+        }
     }
 
     fun color(f: Double): Int {
@@ -57,16 +62,13 @@ object Spectogram {
                 else -> ColorBlend(d, e)
             }
 
-            spectogram[i] = rgb(blend.from
-                    .map { it * (1.0 - f1) }
-                    .zip(blend.to.map { it * f1 })
-                    .map { (it.first + it.second).toInt() })
+            spectogram[i] = rgb(blend.lerp(f1))
         }
 
         return spectogram
     }
 
-    private fun rgb(rgb: List<Int>): Int = Color.rgb(rgb[0], rgb[1], rgb[2])
+    private fun rgb(rgb: IntArray): Int = Color.rgb(rgb[0], rgb[1], rgb[2])
 
     @Suppress("SameParameterValue", "NOTHING_TO_INLINE")
     private inline fun clamp(n: Int, min: Int, max: Int): Int = min(max(n, min), max)
